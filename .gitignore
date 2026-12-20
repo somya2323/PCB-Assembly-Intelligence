@@ -1,0 +1,14 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+python_packages/
+streamlit_packages/
+.streamlit/secrets.toml
+*.log
+Models/*.onnx
+results/
+app_before_count_fix.py
+
+*.paint
+*_backup.*
