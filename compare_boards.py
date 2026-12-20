@@ -8,9 +8,13 @@ import onnxruntime as ort
 # 1. CONFIGURATION
 # ============================================================
 
-MODEL = r"D:\PCB_Assembly_Intelligence\Models\PCB_Assembly_Intelligence_v3.onnx"
-DEMO = r"D:\PCB_Assembly_Intelligence\demo"
-OUTPUT = r"D:\PCB_Assembly_Intelligence\results"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL = os.getenv(
+    "PCB_MODEL_PATH",
+    os.path.join(BASE_DIR, "Models", "PCB_Assembly_Intelligence_v3.onnx")
+)
+DEMO = os.getenv("PCB_DEMO_DIR", os.path.join(BASE_DIR, "demo"))
+OUTPUT = os.getenv("PCB_RESULTS_DIR", os.path.join(BASE_DIR, "results"))
 
 NAMES = ["Capacitor", "Connector", "IC"]
 
